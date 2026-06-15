@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "self-kb": {
+      "command": "/home/yang/self-kb/.venv/bin/python",
+      "args": ["/home/yang/self-kb/mcp_server.py"],
+      "cwd": "/home/yang/self-kb",
+      "env": {
+        "KB_URL": "http://127.0.0.1:8000"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "base_url": "http://localhost:8000",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_query",
+        "description": "语义和知识图谱混合查询。对应 API: POST /query",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {"type": "string", "description": "查询问题"},
+            "limit": {"type": "integer", "default": 5, "description": "返回片段数量"}
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_add_document",
+        "description": "上传文档到知识库。对应 API: POST /documents，multipart 字段 file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "file_path": {"type": "string", "description": "要上传的本地文件路径"}
+          },
+          "required": ["file_path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_delete_document",
+        "description": "删除指定文档及其向量和图谱来源。对应 API: DELETE /documents/{id}",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "doc_id": {"type": "string", "description": "文档 ID"}
+          },
+          "required": ["doc_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_list_documents",
+        "description": "列出所有文档。对应 API: GET /documents",
+        "parameters": {"type": "object", "properties": {}}
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_get_document_status",
+        "description": "查询文档入库进度。对应 API: GET /documents/{id}/status",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "doc_id": {"type": "string", "description": "文档 ID"}
+          },
+          "required": ["doc_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_list_entities",
+        "description": "列出知识图谱实体。对应 API: GET /graph/entities",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {"type": "integer", "default": 50},
+            "type": {"type": "string", "description": "实体类型过滤"}
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_add_relation",
+        "description": "手动添加实体关系。对应 API: POST /graph/relations",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "from_name": {"type": "string", "description": "源实体"},
+            "relation": {"type": "string", "description": "关系类型"},
+            "to_name": {"type": "string", "description": "目标实体"}
+          },
+          "required": ["from_name", "relation", "to_name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_get_entity",
+        "description": "获取实体详情和关系。对应 API: GET /graph/entities/{name}",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "description": "实体名称"}
+          },
+          "required": ["name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_delete_entity",
+        "description": "删除实体及其关系。对应 API: DELETE /graph/entities/{name}",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "description": "实体名称"}
+          },
+          "required": ["name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "kb_audit_log",
+        "description": "查看审计日志。对应 API: GET /audit",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {"type": "integer", "default": 50},
+            "action": {"type": "string", "description": "按动作过滤"}
+          }
+        }
+      }
+    }
+  ]
+}

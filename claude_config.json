@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "self-kb": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "cwd": "C:/Users/yang/PycharmProjects/self-kb"
+    }
+  }
+}
